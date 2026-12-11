@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotoverse x Speakly</title>
+  <style>
+    :root{--bg:#f4f6fa;--panel:#fff;--soft:#f8fafc;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--emerald:#059669;--emerald-dark:#047857;--indigo:#4f46e5}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    .header{height:68px;position:sticky;top:0;z:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#059669,#14b8a6);color:white;font-weight:900}.brand-title{font-weight:850;font-size:15px}.brand-sub{color:var(--muted);font-size:12px;font-weight:650}
+    .track-switch{display:flex;background:#eef2f7;border:1px solid var(--line);border-radius:16px;padding:4px}.track-switch button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 13px;border-radius:11px}.track-switch button.active{background:white;color:#047857;box-shadow:0 1px 5px #64748b22}
+    .header-actions{display:flex;align-items:center;gap:8px}.pill{border-radius:999px;border:1px solid;padding:7px 10px;font-size:11px;font-weight:800}.pill.level{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.pill.xp{background:#fffbeb;border-color:#fde68a;color:#b45309}.icon-btn{height:34px;border:1px solid var(--line);background:white;border-radius:11px;padding:0 10px;font-weight:750;font-size:12px}
+    .app{display:flex;min-height:calc(100vh - 68px)}.sidebar{width:248px;position:sticky;top:68px;height:calc(100vh - 68px);border-right:1px solid var(--line);background:white;padding:14px 12px}.nav-label{font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:900;letter-spacing:.08em;padding:6px 10px}.nav-item{width:100%;border:0;background:transparent;color:#475569;border-radius:12px;padding:9px 11px;margin:2px 0;display:flex;align-items:center;gap:9px;text-align:left;font-size:12px;font-weight:750}.nav-item.active{background:#059669;color:white}.nav-item svg{width:16px;height:16px}.nav-divider{height:1px;background:var(--line);margin:8px 8px}
+    main{flex:1;min-width:0;padding:24px}.content{max-width:1120px;margin:auto}
+    .hero{border-radius:26px;padding:26px 28px;color:white;background:linear-gradient(125deg,#059669,#0d9488 58%,#0891b2);display:flex;justify-content:space-between;gap:24px;box-shadow:0 14px 30px #0f766e20}.hero-badge{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffffff2d;background:#ffffff18;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}.hero h1{font-size:30px;margin:12px 0 6px;letter-spacing:-.03em}.hero p{font-size:13px;color:#d1fae5;max-width650px;line-height:1.7;margin:0}.hero-actions{display:flex;gap:8px;margin-top:14px}.hero-actions button{border:0;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800}.primary-light{background:#fcd34d;color:#422006}.glass-btn{background:#ffffff18;color:white;border:1px solid #ffffff26!important}.hero-stat{min-width220px;border:1px solid #ffffff26;border-radius:19px;background:#ffffff18;padding:16px}.stat-row{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px}.progress{height:7px;border-radius:99px;background:#064e3b55;overflow:hidden;margin-bottom:10px}.progress div{height:100%;width:0;background:#fcd34d}
+    .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:18px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-head h2{font-size:15px;margin:0}.card-head span{font-size:10px;color:var(--muted);font-weight:700}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.skill{background:var(--soft);border:1px solid #edf2f7;border-radius:14px;padding:12px}.skill-name{font-size:10px;text-transform:uppercase;color:#94a3b8;font-weight:900}.skill-value{font-size:20px;font-weight:900;color:#047857;margin-top:3px}.skill .progress{background:#dfe7ee;height:5px;margin:8px 0 0}.skill .progress div{background:#10b981}
+    .routine{display:flex;flex-direction:column;gap:7px}.routine-row{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750}.routine-label{display:flex;align-items:center;gap:7px}.routine-row input{accent-color:#059669}.routine-row button{border:0;background:transparent;color:#059669;font-size:10px;font-weight:800}
+    .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.exam{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;font-weight:900;text-transform:uppercase;border-radius:99px;padding:5px 8px}.tag.teal{background:#ccfbf1;color:#0f766e}.tag.indigo{background:#e0e7ff;color:#4338ca}.exam h3{font-size:14px;margin:7px 0 4px}.exam p{font-size:11px;color:var(--muted);margin:0}.dark-btn{border:0;background:#0f172a;color:white;border-radius:11px;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+    .section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-title h1{margin:0;font-size22px}.section-title p{margin:5px 0 0;color:var(--muted);font-size12px}.chapter-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.chapter-list,.lesson-card{background:white;border:1px solid var(--line);border-radius:20px;padding:14px}.chapter-list{max-height:600px;overflow:auto}.chapter-row{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:7px;background:white;text-align:left;width:100%;color:var(--text)}.chapter-row.active{border-color:#10b981;background:#ecfdf5}.chapter-row b{display:block;font-size12px;margin-bottom3px}.chapter-row span{font-size10px;color:var(--muted)}
+    .lesson-card{padding:20px}.lesson-top{border-bottom:1px solid var(--line);padding-bottom14px}.level-tag{font-size10px;color:white;background:#059669;border-radius99px;padding5px8px}.lesson-card h2{margin:10px 0 5px;font-size21px}    .lesson-card>p{font-size:12px;color:var(--muted)}.material-grid{display:grid;grid-template-columns:1fr 1fr;gap12px;margin-top14px}.box{background:var(--soft);border:1px solid var(--line);border-radius15px;padding14px}.box h3{font-size12px;margin0 0 10px}.vocab{display:flex;justify-content:space-between;align-items:center;padding8px;border-bottom1px solid var(--line)}.vocab:last-child{border0}.jp{font-size16px;font-weight850}.jp-sub{font-size10px;colorvar(--muted)}.pattern{margin-top12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius15px;padding14px;font-size12px;line-height1.7}.pattern code{background:white;border:1px solid #d1fae5;border-radius8px;padding3px6px;margin-right5px}
+    .kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap8px}.kana{border:1px solid var(--line);background:white;border-radius13px;padding12px;text-align:center}.kana b{font-size21px}.kana span{display:block;font-size10px;colorvar(--muted);margin-top3px}.kana:hover{border-color:#10b981;background:#f0fdfa}.kana.selected{background:#059669;color:white;border-color:#059669}.kana.selected span{color:#d1fae5}
+    .toast{position:fixed;right20px;bottom20px;z50;background:#0f172a;color:white;padding12px16px;border-radius12px;font-size12px;font-weight750;transform:translateY80px;transition:.25s}.toast.show{transform:translateY0}
+    .mobile-menu{display:none}.overlay{display:none}
+    @media (max-width:900px){.sidebar{position:fixed;z-index:40;left:-260px;transition:.25s}.sidebar.open{left:0}.overlay.show{display:block;position:fixed;inset:68px 0 0;background:#0f172a55;z-index:35}.mobile-menu{display:grid;place-items:center}.brand-sub{display:none}.header{padding:0 12px}.header-actions .pill.level{display:none}main{padding:16px}.grid,.exam-grid,.chapter-layout,.material-grid{grid-template-columns:1fr}.hero{padding:20px}.hero-stat{display:none}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
+      <div class="logo">KS</div>
+      <div><div class="brand-title">Kotoverse × Speakly</div><div class="brand-sub">継続は力なり • Consistency is power.</div></div>
+    </div>
+    <div class="track-switch">
+      <button id="jpTrack" class="active" onclick="setTrack('jp')">🇯🇵 Jepang</button>
+      <button id="enTrack" onclick="setTrack('en')">🇬🇧 English</button>
+    </div>
+    <div class="header-actions">
+      <span class="pill level" id="levelPill">JP: Level 0</span>
+      <span class="pill xp" id="xpPill">⚡ 0 XP</span>
+      <button class="icon-btn" onclick="toggleTheme()">🎨 <span>Tema</span></button>
+    </div>
+  </header>
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main><div class="content" id="content"></div></main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state={track:'jp',section:'dashboard',xp:0,completed:[],name:''};
+    const jpNav=[
+      ['dashboard','layout-dashboard','Dashboard'],['curriculum','book-open','Fondasi 60 Bab'],['kana','languages','Lab Huruf Kana'],['n3','graduation-cap','JLPT N3 Studio'],
+      ['communication','messages-square','Komunikasi'],['placement','compass','Placement Test'],['jft','building-2','JFT-Basic'],['readiness','badge-check','Kesiapan'],['settings','settings','Learning Settings']
+    ];
+    const enNav=['Dashboard','My Learning Path','Grammar Library','Vocabulary Notebook','Speaking Practice','Listening Practice','Reading Practice','Writing Practice','Pronunciation','Natural English','Academic English','Daily Challenges','Assessment','IELTS Preparation','TOEFL Preparation','Mistake Tracker','Progress','Learning Settings'];
+    const chapters=[
+      ['1','Halo, Jepang!','5 vokal, Hiragana dasar, salam'],['2','Terima Kasih, Maaf, Permisi','Ungkapan etika dan kata benda'],['3','Angka dan Ruang Kelas','Hiragana lanjutan'],['4','Bunyi Panjang dan Pendek','Yoon, sokuon, bunyi panjang'],
+      ['5','Dunia Katakana','46 huruf Katakana'],['6','Pintu Kanji','Kanji angka dan furigana'],['7','Senang Berkenalan','Poli ＮはＮです'],['8','Keluarga dan Kota Asalku','Partikel の dan に']
+    ];
+    for(let i=9;i<=60;i++) chapters.push([String(i),`Bab ${i}: Materi Jalan つなぐ`,`Pola tata bahasa Bab ${i}`]);
+    function iconName(name){const icons={ 'dashboard':'layout-dashboard','curriculum':'book-open','kana':'languages','n3':'graduation-cap','communication':'messages-square','placement':'compass','jft':'building-2','readiness':'badge-check','settings':'settings'};return icons[name]||'circle'}
+    function renderSidebar(){
+      const sb=document.getElementById('sidebar');
+      if(state.track==='jp'){
+        sb.innerHTML=`<div class="nav-label">Utama &amp; Kurikulum</div>`+jpNav.map(n=>`<button class="nav-item ${state.section===n[0?'_':'x']?'':''}" data-section="${n[0]}" onclick="navigate('${n[0]}')"><i data-lucide="${n[1]}"></i><span>${n[2]}</span></button>`).join('');
+      }else{
+        sb.innerHTML=`<div class="nav-label">Utama &amp; Kurikulum</div>`+enNav.map((n,i)=>{if(i===11){};return `<button class="nav-item ${state.section===n?'active':''}" onclick="navigateEn('${n}')"><i data-lucide="${i<4?'layout-dashboard':i<8?'book-open':'graduation-cap'}"></i><span>${i+1}. ${n}</span></button>`}).join('');
+      }
+      sb.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===state.section));
+      if(window.lucide)lucide.createIcons();
+    }
+    function setTrack(t){state.track=t;document.getElementById('jpTrack').classList.toggle('active',t==='jp');document.getElementById('enTrack').classList.toggle('active',t==='en');state.section='dashboard';renderSidebar();render();document.getElementById('levelPill').textContent=t==='jp'?'JP: Level 0':'CEFR: Belum Tes'}
+    function navigate(s){state.section=s;renderSidebar();render();closeMenu()}
+    function navigateEn(n){state.section=n;renderSidebar();render();closeMenu()}
+    function closeMenu(){const s=document.getElementById('sidebar'),o=document.getElementById('overlay');s.classList.remove('open');o.classList.remove('show')}
+    function toggleMenu(){const s=document.getElementById('sidebar'),o=document.getElementById('overlay');s.classList.toggle('open');o.classList.toggle('show')}
+    function addXP(n){state.xp+=n;document.getElementById('xpPill').textContent=`⚡ ${state.xp} XP`;toast(`+${n} XP — Latihan selesai`,`✨`)}
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+    function toggleTheme(){document.body.classList.toggle('night');if(document.body.classList.contains('night')){document.documentElement.style.setProperty('--bg','#111827');document.documentElement.style.setProperty('--panel','#1f2937');document.documentElement.style.setProperty('--soft','#1e293b');document.documentElement.style.setProperty('--line','#334155');document.documentElement.style.setProperty('--text','#f8fafc');document.documentElement.style.setProperty('--muted','#94a3b8')}else{location.reload()}}
+    function dashboard(){
+      return `<div class="hero"><div><div class="hero-badge">🎯 Target Akhir: JFT-Basic A2 &amp; JLPT N3 <span>•</span> Pedoman つなぐ</div><h1>Selamat Datang di Kotoverse</h1><p>Level bahasa Jepangmu saat ini belum diukur. Mulai <b>Placement Test</b> agar titik mulai dan rekomendasi belajarmu disesuaikan.</p><div class="hero-actions"><button class="primary-light" onclick="navigate('placement')">🚀 Mulai Placement Test</button><button class="glass-btn" onclick="navigate('curriculum')">📘 Buka Fondasi 60 Bab</button></div></div><div class="hero-stat"><div class="stat-row"><span>Bab つなぐ Selesai</span><span id="babCount">0 / 60 Bab</span></div><div class="progress"><div id="babBar"></div></div><div class="stat-row"><span>Huruf Kana Dikuasai</span><span id="kanaCount">0 / 92</span></div><div class="stat-row"><span>Kanji N3 Dikuasai</span><span>0 / 213</span></div></div></div>
+      <div class="grid"><div class="card"><div class="card-head"><h2>📈 Profil Kemampuan Bahasa Jepang</h2><span>Progres Mandiri</span></div><div class="skill-grid">${[['Huruf Kana',0],['Fondasi つなぐ',0],['Grammar N3',0],['Kosakata N3',0],['Kanji N3',0],['Simulasi Ujian',0]].map(s=>`<div class="skill"><div class="skill-name">${s[0]}</div><div class="skill-value">${s[1]}%</div><div class="progress"><div style="width:${s[1]}%"></div></div></div>`).join('')}</div></div>
+      <div class="card"><div class="card-head"><h2>⏱️ Rutinitas Harian (90 Menit)</h2><span onclick="navigate('settings')" style="color:#059669">Ubah</span></div><div class="routine">${[['Kana / Kanji (20 mnt)','kana'],['Fondasi Bab つなぐ (25 mnt)','curriculum'],['Tata Bahasa &amp; Vocab N3 (20 mnt)','n3'],['Listening &amp; Komunikasi (15 mnt)','communication'],['Latihan Soal Ujian (10 mnt)','jft']].map(r=>`<div class="routine-row"><label class="routine-label"><input type="checkbox" onchange="if(this.checked)addXP(10)"> ${r[0]}</label><button onclick="navigate('${r[1]}')">Buka →</button></div>`).join('')}</div></div></div>
+      <div class="exam-grid"><div class="exam"><div><span class="tag teal">Track A • JFT-Basic</span><h3>Target A2 Praktis • Skala 10–250</h3><p>40 soal simulasi: Vocab, Conversation, Listening, Reading.</p></div><button class="dark-btn" onclick="navigate('jft')">Latihan JFT</button></div><div class="exam"><div><span class="tag indigo">Track B • JLPT N3</span><h3>Skala 0–180 • Syarat Lulus Ganda</h3><p>45 soal simulasi: Language, Reading, Listening.</p></div><button class="dark-btn" onclick="navigate('n3')">Latihan N3</button></div></div>`;
+    }
+    function curriculum(){
+      return `<div class="section-title"><div><h1>Fondasi 60 Bab (つなぐ)</h1><p>Kurikulum dari kana sampai JLPT N4. Pilih bab untuk memulai.</p></div></div><div class="chapter-layout"><aside class="chapter-list">${chapters.map((c,i)=>`<button class="chapter-row ${i===0?'active':''}" onclick="openChapter(${i+1},this)"><b>Bab ${c[0]} • ${c[1]}</b><span>${c[2]}</span></button>`).join('')}</aside><article class="lesson-card" id="lessonCard">${lessonHtml(1)}</article></div>`;
+    }
+    function openChapter(n,el){document.querySelectorAll('.chapter-row').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('lessonCard').innerHTML=lessonHtml(n)}
+    function lessonHtml(n){const c=chapters[n-1];return `<div class="lesson-top"><span class="level-tag">N5 · Bab ${n}</span><h2>${c[1]}</h2><p>Sesudah bab ini kamu bisa: ${c[2]}.</p></div><div class="material-grid"><div class="box"><h3>🗣️ Kosakata Baru</h3>${[['おはようございます','ohayou gozaimasu','Selamat pagi'],['こんにちは','konnichiwa','Halo'],['ありがとうございます','arigatou','Terima kasih']].map(v=>`<div class="vocab"><div><div class="jp">${v[0]}</div><div class="jp-sub">${v[1]} · ${v[2]}</div></div><button class="icon-btn" onclick="speak('${v[0]}')">🔊</button></div>`).join('')}</div><div class="box"><h3>✅ Tujuan Pembelajaran</h3><p style="font-size12px;line-height1.8">• Memahami pola kalimat<br>• Mengenali partikel inti<br>• Melatih dialog sopan dan santai<br>• Menyelesaikan latihan mini</p></div></div><div class="pattern"><b>Pola Kalimat Utama</b><br><code>Ｎ1 は Ｎ2 です</code><code>Ｎ1 は Ｎ2じゃありません</code><p style="margin8px 0 0">Contoh: わたしは がくせいです。<br>Aku adalah seorang pelajar.</p></div><div style="display:flex;gap8px;margin-top14px"><button class="dark-btn" onclick="addXP(30)">Tandai Bab Selesai (+30 XP)</button><button class="icon-btn" onclick="navigate('kana')">Latihan Huruf Kana</button></div>`}
+    function kana(){
+      const chars=[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']];
+      return `<div class="section-title"><div><h1>Lab Huruf Kana</h1><p>Hiragana dan Katakana: klik huruf untuk mendengar bunyinya.</p></div></div><div class="card"><div class="card-head"><h2>あ Tabel Hiragana Dasar</h2><span>15 huruf ditampilkan</span></div><div class="kana-grid">${chars.map((c,i)=>`<button class="kana ${i===0?'selected':''}" onclick="this.parentElement.querySelectorAll('.kana').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');speak('${c[0]}')"><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div></div>`;
+    }
+    function generic(title,desc){return `<div class="section-title"><div><h1>${title}</h1><p>${desc}</p></div></div><div class="card"><div class="card-head"><h2>Modul pembelajaran aktif</h2><span>Praktik interaktif</span></div><div style="padding:20px;text-align:center;color:var(--muted);font-size13px"><div style="font-size38px;margin-bottom8px">📚</div><b style="color:var(--text)">Mulai latihan singkat</b><p>Tinjau materi, dengarkan contoh, lalu tandai pencapaianmu.</p><button class="dark-btn" onclick="addXP(15)">Selesaikan Modul (+15 XP)</button></div></div>`}
+    function enDashboard(){return `<div class="hero" style="background:linear-gradient(125deg,#4f46e5,#7c3aed,#9333ea)"><div><div class="hero-badge">🎯 Target: C2 Proficiency • IELTS &amp; TOEFL</div><h1>Selamat Datang di Speakly</h1><p>Mulai Placement Test untuk mendapatkan tingkat CEFR dan jalur belajar yang sesuai.</p><div class="hero-actions"><button class="primary-light" onclick="navigateEn('Assessment')">🚀 Mulai Placement Test</button><button class="glass-btn" onclick="navigateEn('My Learning Path')">🗺️ Learning Path A1–C2</button></div></div></div><div class="grid"><div class="card"><div class="card-head"><h2>📈 Profil Kemampuan</h2><span>Estimasi latihan</span></div><div class="skill-grid">${[['Grammar',0],['Vocabulary',0],['Reading',0],['Listening',0],['Speaking',0],['Writing',0]].map(s=>`<div class="skill"><div class="skill-name">${s[0]}</div><div class="skill-value">${s[1]}%</div><div class="progress"><div></div></div></div>`).join('')}</div></div><div class="card"><div class="card-head"><h2>⏱️ Rutinitas Harian</h2></div><div class="routine">${['Grammar (15 mnt)','Vocabulary (10 mnt)','Listening (15 mnt)','Speaking (20 mnt)','Reading (15 mnt)','Writing (15 mnt)'].map(x=>`<div class="routine-row"><label class="routine-label"><input type="checkbox" onchange="if(this.checked)addXP(10)"> ${x}</label></div>`).join('')}</div></div></div>`}
+    function render(){
+      const c=document.getElementById('content');
+      if(state.track==='en'){if(state.section==='dashboard'||state.section==='Dashboard')c.innerHTML=enDashboard();else c.innerHTML=generic(state.section,'Materi dan latihan bahasa Inggris dalam modul terstruktur.') ;return}
+      if(state.section==='dashboard')c.innerHTML=dashboard();
+      else if(state.section==='curriculum')c.innerHTML=curriculum();
+      else if(state.section==='kana')c.innerHTML=kana();
+      else if(state.section==='placement')c.innerHTML=placement();
+      else if(state.section==='settings')c.innerHTML=settings();
+      else if(state.section==='n3')c.innerHTML=generic('JLPT N3 Learning Studio','25 pola tata bahasa, kosakata, Kanji, reading, dan listening.');
+      else if(state.section==='jft')c.innerHTML=generic('JFT-Basic CBT Practice','Latihan Script, Vocab, Conversation, Listening, dan Reading.');
+      else if(state.section==='communication')c.innerHTML=generic('Komunikasi Praktis','Latih ragam sopan, santai, percakapan kerja, dan keigo dasar.');
+      else c.innerHTML=generic('Kesiapan Ujian','Penilaian kesiapan JFT-Basic dan JLPT N3 berdasarkan simulasi.');
+    }
+    function placement(){return `<div class="section-title"><div><h1>Placement Test Bahasa Jepang</h1><p>Jawab pertanyaan singkat untuk menentukan titik mulai belajarmu.</p></div></div><div class="card"><div style="font-size13px;font-weight800;margin-bottom12px">Huruf hiragana manakah yang dibaca “shi”?</div>${['さ','し','す','つ'].map((x,i)=>`<label style="display:block;border1px solid var(--line);border-radius10px;padding10px;margin7px0;font-size12px"><input type="radio" name="p" value="${i}" ${i===1?'checked':''}>　${x}</label>`).join('')}<button class="dark-btn" style="margin-top10px" onclick="document.getElementById('levelPill').textContent='JP: Level 1';addXP(30);toast('Hasil: Level 1 — N5 Dasar')">Lihat Hasil</button></div>`}
+    function settings(){return `<div class="section-title"><div><h1>Learning Settings</h1><p>Personalisasi profil dan rutinitas belajarmu.</p></div></div><div class="card" style="max-width560px"><label style="font-size12px;font-weight800">Nama Kamu</label><div style="display:flex;gap8px;margin8px 0 16px"><input id="nameInput" style="flex1;border1px solid var(--line);border-radius10px;padding9px" placeholder="Contoh: Andi"><button class="dark-btn" onclick="state.name=document.getElementById('nameInput').value;toast('Nama berhasil disimpan')">Simpan</button></div><label style="font-size12px;font-weight800">Rutinitas Harian</label><select style="width100%;margin8px 0;border1px solid var(--line);border-radius10px;padding9px"><option>90 Menit Seimbang</option><option>60 Menit Reguler</option><option>30 Menit Hari Sibuk</option></select></div>`}
+    function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';speechSynthesis.speak(u)}else toast('Browser tidak mendukung audio')}
+    renderSidebar();render();
+  </script>
+</body>
+</html>
