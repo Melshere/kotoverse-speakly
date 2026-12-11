@@ -8,22 +8,130 @@
     :root{--bg:#f4f6fa;--panel:#fff;--soft:#f8fafc;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--emerald:#059669;--emerald-dark:#047857;--indigo:#4f46e5}
     *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
     button,input,select,textarea{font:inherit} button{cursor:pointer}
-    .header{height:68px;position:sticky;top:0;z:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+    .header{height:68px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
     .brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#059669,#14b8a6);color:white;font-weight:900}.brand-title{font-weight:850;font-size:15px}.brand-sub{color:var(--muted);font-size:12px;font-weight:650}
     .track-switch{display:flex;background:#eef2f7;border:1px solid var(--line);border-radius:16px;padding:4px}.track-switch button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 13px;border-radius:11px}.track-switch button.active{background:white;color:#047857;box-shadow:0 1px 5px #64748b22}
     .header-actions{display:flex;align-items:center;gap:8px}.pill{border-radius:999px;border:1px solid;padding:7px 10px;font-size:11px;font-weight:800}.pill.level{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.pill.xp{background:#fffbeb;border-color:#fde68a;color:#b45309}.icon-btn{height:34px;border:1px solid var(--line);background:white;border-radius:11px;padding:0 10px;font-weight:750;font-size:12px}
     .app{display:flex;min-height:calc(100vh - 68px)}.sidebar{width:248px;position:sticky;top:68px;height:calc(100vh - 68px);border-right:1px solid var(--line);background:white;padding:14px 12px}.nav-label{font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:900;letter-spacing:.08em;padding:6px 10px}.nav-item{width:100%;border:0;background:transparent;color:#475569;border-radius:12px;padding:9px 11px;margin:2px 0;display:flex;align-items:center;gap:9px;text-align:left;font-size:12px;font-weight:750}.nav-item.active{background:#059669;color:white}.nav-item svg{width:16px;height:16px}.nav-divider{height:1px;background:var(--line);margin:8px 8px}
     main{flex:1;min-width:0;padding:24px}.content{max-width:1120px;margin:auto}
-    .hero{border-radius:26px;padding:26px 28px;color:white;background:linear-gradient(125deg,#059669,#0d9488 58%,#0891b2);display:flex;justify-content:space-between;gap:24px;box-shadow:0 14px 30px #0f766e20}.hero-badge{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffffff2d;background:#ffffff18;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}.hero h1{font-size:30px;margin:12px 0 6px;letter-spacing:-.03em}.hero p{font-size:13px;color:#d1fae5;max-width650px;line-height:1.7;margin:0}.hero-actions{display:flex;gap:8px;margin-top:14px}.hero-actions button{border:0;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800}.primary-light{background:#fcd34d;color:#422006}.glass-btn{background:#ffffff18;color:white;border:1px solid #ffffff26!important}.hero-stat{min-width220px;border:1px solid #ffffff26;border-radius:19px;background:#ffffff18;padding:16px}.stat-row{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px}.progress{height:7px;border-radius:99px;background:#064e3b55;overflow:hidden;margin-bottom:10px}.progress div{height:100%;width:0;background:#fcd34d}
+    .hero{border-radius:26px;padding:26px 28px;color:white;background:linear-gradient(125deg,#059669,#0d9488 58%,#0891b2);display:flex;justify-content:space-between;gap:24px;box-shadow:0 14px 30px #0f766e20}.hero-badge{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffffff2d;background:#ffffff18;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}.hero h1{font-size:30px;margin:12px 0 6px;letter-spacing:-.03em}.hero p{font-size:13px;color:#d1fae5;max-width:650px;line-height:1.7;margin:0}.hero-actions{display:flex;gap:8px;margin-top:14px}.hero-actions button{border:0;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800}.primary-light{background:#fcd34d;color:#422006}.glass-btn{background:#ffffff18;color:white;border:1px solid #ffffff26!important}.hero-stat{min-width:220px;border:1px solid #ffffff26;border-radius:19px;background:#ffffff18;padding:16px}.stat-row{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:7px}.progress{height:7px;border-radius:99px;background:#064e3b55;overflow:hidden;margin-bottom:10px}.progress div{height:100%;width:0;background:#fcd34d}
     .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:18px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-head h2{font-size:15px;margin:0}.card-head span{font-size:10px;color:var(--muted);font-weight:700}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.skill{background:var(--soft);border:1px solid #edf2f7;border-radius:14px;padding:12px}.skill-name{font-size:10px;text-transform:uppercase;color:#94a3b8;font-weight:900}.skill-value{font-size:20px;font-weight:900;color:#047857;margin-top:3px}.skill .progress{background:#dfe7ee;height:5px;margin:8px 0 0}.skill .progress div{background:#10b981}
     .routine{display:flex;flex-direction:column;gap:7px}.routine-row{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750}.routine-label{display:flex;align-items:center;gap:7px}.routine-row input{accent-color:#059669}.routine-row button{border:0;background:transparent;color:#059669;font-size:10px;font-weight:800}
     .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.exam{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;font-weight:900;text-transform:uppercase;border-radius:99px;padding:5px 8px}.tag.teal{background:#ccfbf1;color:#0f766e}.tag.indigo{background:#e0e7ff;color:#4338ca}.exam h3{font-size:14px;margin:7px 0 4px}.exam p{font-size:11px;color:var(--muted);margin:0}.dark-btn{border:0;background:#0f172a;color:white;border-radius:11px;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap}
-    .section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-title h1{margin:0;font-size22px}.section-title p{margin:5px 0 0;color:var(--muted);font-size12px}.chapter-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.chapter-list,.lesson-card{background:white;border:1px solid var(--line);border-radius:20px;padding:14px}.chapter-list{max-height:600px;overflow:auto}.chapter-row{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:7px;background:white;text-align:left;width:100%;color:var(--text)}.chapter-row.active{border-color:#10b981;background:#ecfdf5}.chapter-row b{display:block;font-size12px;margin-bottom3px}.chapter-row span{font-size10px;color:var(--muted)}
-    .lesson-card{padding:20px}.lesson-top{border-bottom:1px solid var(--line);padding-bottom14px}.level-tag{font-size10px;color:white;background:#059669;border-radius99px;padding5px8px}.lesson-card h2{margin:10px 0 5px;font-size21px}    .lesson-card>p{font-size:12px;color:var(--muted)}.material-grid{display:grid;grid-template-columns:1fr 1fr;gap12px;margin-top14px}.box{background:var(--soft);border:1px solid var(--line);border-radius15px;padding14px}.box h3{font-size12px;margin0 0 10px}.vocab{display:flex;justify-content:space-between;align-items:center;padding8px;border-bottom1px solid var(--line)}.vocab:last-child{border0}.jp{font-size16px;font-weight850}.jp-sub{font-size10px;colorvar(--muted)}.pattern{margin-top12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius15px;padding14px;font-size12px;line-height1.7}.pattern code{background:white;border:1px solid #d1fae5;border-radius8px;padding3px6px;margin-right5px}
-    .kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap8px}.kana{border:1px solid var(--line);background:white;border-radius13px;padding12px;text-align:center}.kana b{font-size21px}.kana span{display:block;font-size10px;colorvar(--muted);margin-top3px}.kana:hover{border-color:#10b981;background:#f0fdfa}.kana.selected{background:#059669;color:white;border-color:#059669}.kana.selected span{color:#d1fae5}
-    .toast{position:fixed;right20px;bottom20px;z50;background:#0f172a;color:white;padding12px16px;border-radius12px;font-size12px;font-weight750;transform:translateY80px;transition:.25s}.toast.show{transform:translateY0}
+    .section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-title h1{margin:0;font-size:22px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}.chapter-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.chapter-list,.lesson-card{background:white;border:1px solid var(--line);border-radius:20px;padding:14px}.chapter-list{max-height:600px;overflow:auto}.chapter-row{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:7px;background:white;text-align:left;width:100%;color:var(--text)}.chapter-row.active{border-color:#10b981;background:#ecfdf5}.chapter-row b{display:block;font-size:12px;margin-bottom:3px}.chapter-row span{font-size:10px;color:var(--muted)}
+    .lesson-card{padding:20px}.lesson-top{border-bottom:1px solid var(--line);padding-bottom:14px}.level-tag{font-size:10px;color:white;background:#059669;border-radius:99px;padding:5px 8px}.lesson-card h2{margin:10px 0 5px;font-size:21px}.lesson-card>p{font-size:12px;color:var(--muted)}.material-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.box{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:14px}.box h3{font-size:12px;margin:0 0 10px}.vocab{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--line)}.vocab:last-child{border:0}.jp{font-size:16px;font-weight:850}.jp-sub{font-size:10px;color:var(--muted)}.pattern{margin-top:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:15px;padding:14px;font-size:12px;line-height:1.7}.pattern code{background:white;border:1px solid #d1fae5;border-radius:8px;padding:3px 6px;margin-right:5px}
+    .kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.kana{border:1px solid var(--line);background:white;border-radius:13px;padding:12px;text-align:center}.kana b{font-size:21px}.kana span{display:block;font-size:10px;color:var(--muted);margin-top:3px}.kana:hover{border-color:#10b981;background:#f0fdfa}.kana.selected{background:#059669;color:white;border-color:#059669}.kana.selected span{color:#d1fae5}
+    .toast{position:fixed;right:20px;bottom:20px;z-index:50;background:#0f172a;color:white;padding:12px 16px;border-radius:12px;font-size:12px;font-weight:750;transform:translateY(80px);transition:.25s}.toast.show{transform:translateY(0)}
     .mobile-menu{display:none}.overlay{display:none}
     @media (max-width:900px){.sidebar{position:fixed;z-index:40;left:-260px;transition:.25s}.sidebar.open{left:0}.overlay.show{display:block;position:fixed;inset:68px 0 0;background:#0f172a55;z-index:35}.mobile-menu{display:grid;place-items:center}.brand-sub{display:none}.header{padding:0 12px}.header-actions .pill.level{display:none}main{padding:16px}.grid,.exam-grid,.chapter-layout,.material-grid{grid-template-columns:1fr}.hero{padding:20px}.hero-stat{display:none}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+    html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    h1,h2,h3,p{overflow-wrap:anywhere}
+    .header{z-index:30}
+    .hero p{max-width:650px}
+    .hero-stat{min-width:220px}
+    .section-title h1{font-size:22px}
+    .section-title p{font-size:12px}
+    .chapter-row b{font-size:12px;margin-bottom:3px}
+    .chapter-row span{font-size:10px;color:var(--muted)}
+    .lesson-top{padding-bottom:14px}
+    .level-tag{font-size:10px;border-radius:99px;padding:5px 8px}
+    .lesson-card h2{font-size:21px}
+    .material-grid{gap:12px;margin-top:14px}
+    .box{border-radius:15px;padding:14px}
+    .box h3{font-size:12px}
+    .vocab{padding:8px;border-bottom:1px solid var(--line)}
+    .vocab:last-child{border:0}
+    .jp{font-size:16px;font-weight:850}
+    .jp-sub{font-size:10px;color:var(--muted)}
+    .pattern{margin-top:12px;border-radius:15px;padding:14px;font-size:12px;line-height:1.7}
+    .pattern code{border-radius:8px;padding:3px 6px;margin-right:5px}
+    .kana-grid{gap:8px}
+    .kana{border-radius:13px;padding:12px}
+    .kana b{font-size:21px}
+    .kana span{font-size:10px;margin-top:3px}
+    .toast{right:20px;bottom:20px;z-index:50;padding:12px 16px;border-radius:12px;font-size:12px;font-weight:750;transform:translateY(80px)}
+    .lesson-objectives{font-size:12px;line-height:1.7}
+    .pattern-example{margin:8px 0 0}
+    .lesson-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .generic-intro{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+    .generic-intro-icon{font-size:38px;margin-bottom:8px}
+    .placement-question{font-size:13px;font-weight:800;margin-bottom:12px}
+    .placement-option{display:block;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;font-size:12px}
+    .settings-card{max-width:560px}
+    .settings-label{font-size:12px;font-weight:800}
+    .settings-fields{display:flex;gap:8px;margin:8px 0 16px}
+    .settings-fields input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px}
+    .routine-select{width:100%;margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:9px}
+    @media (max-width:640px){
+      .header{height:56px;padding:0 10px;gap:6px}
+      .brand{gap:6px;min-width:0}
+      .brand-title{display:none}
+      .logo{width:30px;height:30px;border-radius:9px}
+      .mobile-menu{width:30px;height:30px;padding:0;border-radius:9px}
+      .track-switch{flex:none;padding:3px;border-radius:12px}
+      .track-switch button{padding:6px 7px;border-radius:9px}
+      .header-actions{gap:0}
+      .header-actions .icon-btn{display:none}
+      .pill.xp{padding:5px 7px;white-space:nowrap}
+      .app{min-height:calc(100vh - 56px)}
+      .sidebar{top:56px;left:0;width:min(280px,85vw);height:calc(100vh - 56px);z-index:40;transform:translateX(-100%);transition:transform .22s ease}
+      .sidebar.open{left:0;transform:translateX(0)}
+      .overlay.show{inset:56px 0 0;z-index:35}
+      main{padding:10px 12px 18px}
+      .content{width:100%;max-width:none}
+      .hero{padding:14px;border-radius:18px;gap:10px}
+      .hero-badge{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:5px 7px;gap:4px}
+      .hero h1{margin:8px 0 5px}
+      .hero p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .hero-actions{margin-top:10px}
+      .hero-actions button{padding:8px 10px}
+      .hero-actions button:nth-child(2){display:none}
+      .grid{grid-template-columns:1fr;gap:9px;margin-top:9px}
+      .card{padding:11px;border-radius:16px}
+      .card-head{margin-bottom:8px;gap:8px}
+      .card-head h2{line-height:1.35}
+      .card-head span{white-space:nowrap}
+      .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .skill{padding:7px;border-radius:10px}
+      .skill-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .skill-value{margin-top:1px}
+      .skill .progress{height:4px;margin-top:5px}
+      .routine{gap:4px}
+      .routine-row{padding:6px 7px;border-radius:9px;line-height:1.3}
+      .routine-label{gap:5px}
+      .routine-row input{width:13px;height:13px;margin:0}
+      .routine-row button{font-size:10px}
+      .exam-grid{display:none}
+      .section-title{margin-bottom:10px}
+      .section-title p{line-height:1.4}
+      .chapter-layout{display:flex;flex-direction:column;gap:9px}
+      .lesson-card{order:-1;padding:13px}
+      .chapter-list{max-height:150px;padding:8px}
+      .chapter-row{padding:8px;margin-bottom:5px;border-radius:10px}
+      .material-grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+      .box{padding:10px;border-radius:12px}
+      .box h3{margin-bottom:6px}
+      .pattern{padding:10px;margin-top:9px}
+      .kana-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+      .kana{padding:8px 4px;border-radius:10px}
+      .kana span{margin-top:1px}
+      .lesson-actions{gap:6px}
+      .lesson-actions button{white-space:normal}
+      .generic-intro{padding:12px}
+      .generic-intro-icon{margin-bottom:4px}
+      .placement-option{padding:8px;margin:5px 0}
+      .settings-fields{gap:6px}
+      .settings-fields .dark-btn{padding:8px}
+    }
+    @media (max-width:360px){
+      .track-switch button{padding:5px 6px}
+      .pill.xp{display:none}
+      .hero-badge{display:none}
+    }
+    @media (max-height:740px) and (max-width:640px){
+      .hero p{display:none}
+    }
   </style>
 </head>
 <body>
@@ -82,7 +190,7 @@
     function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
     function toggleTheme(){document.body.classList.toggle('night');if(document.body.classList.contains('night')){document.documentElement.style.setProperty('--bg','#111827');document.documentElement.style.setProperty('--panel','#1f2937');document.documentElement.style.setProperty('--soft','#1e293b');document.documentElement.style.setProperty('--line','#334155');document.documentElement.style.setProperty('--text','#f8fafc');document.documentElement.style.setProperty('--muted','#94a3b8')}else{location.reload()}}
     function dashboard(){
-      return `<div class="hero"><div><div class="hero-badge">🎯 Target Akhir: JFT-Basic A2 &amp; JLPT N3 <span>•</span> Pedoman つなぐ</div><h1>Selamat Datang di Kotoverse</h1><p>Level bahasa Jepangmu saat ini belum diukur. Mulai <b>Placement Test</b> agar titik mulai dan rekomendasi belajarmu disesuaikan.</p><div class="hero-actions"><button class="primary-light" onclick="navigate('placement')">🚀 Mulai Placement Test</button><button class="glass-btn" onclick="navigate('curriculum')">📘 Buka Fondasi 60 Bab</button></div></div><div class="hero-stat"><div class="stat-row"><span>Bab つなぐ Selesai</span><span id="babCount">0 / 60 Bab</span></div><div class="progress"><div id="babBar"></div></div><div class="stat-row"><span>Huruf Kana Dikuasai</span><span id="kanaCount">0 / 92</span></div><div class="stat-row"><span>Kanji N3 Dikuasai</span><span>0 / 213</span></div></div></div>
+      return `<div class="hero"><div><div class="hero-badge">🎯 Target: JFT-Basic A2 • JLPT N3</div><h1>Selamat Datang di Kotoverse</h1><p>Level bahasa Jepangmu saat ini belum diukur. Mulai <b>Placement Test</b> agar titik mulai dan rekomendasi belajarmu disesuaikan.</p><div class="hero-actions"><button class="primary-light" onclick="navigate('placement')">🚀 Mulai Placement Test</button><button class="glass-btn" onclick="navigate('curriculum')">📘 Buka Fondasi 60 Bab</button></div></div><div class="hero-stat"><div class="stat-row"><span>Bab つなぐ Selesai</span><span id="babCount">0 / 60 Bab</span></div><div class="progress"><div id="babBar"></div></div><div class="stat-row"><span>Huruf Kana Dikuasai</span><span id="kanaCount">0 / 92</span></div><div class="stat-row"><span>Kanji N3 Dikuasai</span><span>0 / 213</span></div></div></div>
       <div class="grid"><div class="card"><div class="card-head"><h2>📈 Profil Kemampuan Bahasa Jepang</h2><span>Progres Mandiri</span></div><div class="skill-grid">${[['Huruf Kana',0],['Fondasi つなぐ',0],['Grammar N3',0],['Kosakata N3',0],['Kanji N3',0],['Simulasi Ujian',0]].map(s=>`<div class="skill"><div class="skill-name">${s[0]}</div><div class="skill-value">${s[1]}%</div><div class="progress"><div style="width:${s[1]}%"></div></div></div>`).join('')}</div></div>
       <div class="card"><div class="card-head"><h2>⏱️ Rutinitas Harian (90 Menit)</h2><span onclick="navigate('settings')" style="color:#059669">Ubah</span></div><div class="routine">${[['Kana / Kanji (20 mnt)','kana'],['Fondasi Bab つなぐ (25 mnt)','curriculum'],['Tata Bahasa &amp; Vocab N3 (20 mnt)','n3'],['Listening &amp; Komunikasi (15 mnt)','communication'],['Latihan Soal Ujian (10 mnt)','jft']].map(r=>`<div class="routine-row"><label class="routine-label"><input type="checkbox" onchange="if(this.checked)addXP(10)"> ${r[0]}</label><button onclick="navigate('${r[1]}')">Buka →</button></div>`).join('')}</div></div></div>
       <div class="exam-grid"><div class="exam"><div><span class="tag teal">Track A • JFT-Basic</span><h3>Target A2 Praktis • Skala 10–250</h3><p>40 soal simulasi: Vocab, Conversation, Listening, Reading.</p></div><button class="dark-btn" onclick="navigate('jft')">Latihan JFT</button></div><div class="exam"><div><span class="tag indigo">Track B • JLPT N3</span><h3>Skala 0–180 • Syarat Lulus Ganda</h3><p>45 soal simulasi: Language, Reading, Listening.</p></div><button class="dark-btn" onclick="navigate('n3')">Latihan N3</button></div></div>`;
@@ -91,12 +199,12 @@
       return `<div class="section-title"><div><h1>Fondasi 60 Bab (つなぐ)</h1><p>Kurikulum dari kana sampai JLPT N4. Pilih bab untuk memulai.</p></div></div><div class="chapter-layout"><aside class="chapter-list">${chapters.map((c,i)=>`<button class="chapter-row ${i===0?'active':''}" onclick="openChapter(${i+1},this)"><b>Bab ${c[0]} • ${c[1]}</b><span>${c[2]}</span></button>`).join('')}</aside><article class="lesson-card" id="lessonCard">${lessonHtml(1)}</article></div>`;
     }
     function openChapter(n,el){document.querySelectorAll('.chapter-row').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('lessonCard').innerHTML=lessonHtml(n)}
-    function lessonHtml(n){const c=chapters[n-1];return `<div class="lesson-top"><span class="level-tag">N5 · Bab ${n}</span><h2>${c[1]}</h2><p>Sesudah bab ini kamu bisa: ${c[2]}.</p></div><div class="material-grid"><div class="box"><h3>🗣️ Kosakata Baru</h3>${[['おはようございます','ohayou gozaimasu','Selamat pagi'],['こんにちは','konnichiwa','Halo'],['ありがとうございます','arigatou','Terima kasih']].map(v=>`<div class="vocab"><div><div class="jp">${v[0]}</div><div class="jp-sub">${v[1]} · ${v[2]}</div></div><button class="icon-btn" onclick="speak('${v[0]}')">🔊</button></div>`).join('')}</div><div class="box"><h3>✅ Tujuan Pembelajaran</h3><p style="font-size12px;line-height1.8">• Memahami pola kalimat<br>• Mengenali partikel inti<br>• Melatih dialog sopan dan santai<br>• Menyelesaikan latihan mini</p></div></div><div class="pattern"><b>Pola Kalimat Utama</b><br><code>Ｎ1 は Ｎ2 です</code><code>Ｎ1 は Ｎ2じゃありません</code><p style="margin8px 0 0">Contoh: わたしは がくせいです。<br>Aku adalah seorang pelajar.</p></div><div style="display:flex;gap8px;margin-top14px"><button class="dark-btn" onclick="addXP(30)">Tandai Bab Selesai (+30 XP)</button><button class="icon-btn" onclick="navigate('kana')">Latihan Huruf Kana</button></div>`}
+    function lessonHtml(n){const c=chapters[n-1];return `<div class="lesson-top"><span class="level-tag">N5 · Bab ${n}</span><h2>${c[1]}</h2><p>Sesudah bab ini kamu bisa: ${c[2]}.</p></div><div class="material-grid"><div class="box"><h3>🗣️ Kosakata Baru</h3>${[['おはようございます','ohayou gozaimasu','Selamat pagi'],['こんにちは','konnichiwa','Halo'],['ありがとうございます','arigatou','Terima kasih']].map(v=>`<div class="vocab"><div><div class="jp">${v[0]}</div><div class="jp-sub">${v[1]} · ${v[2]}</div></div><button class="icon-btn" onclick="speak('${v[0]}')">🔊</button></div>`).join('')}</div><div class="box"><h3>✅ Tujuan Pembelajaran</h3><p class="lesson-objectives">• Memahami pola kalimat<br>• Mengenali partikel inti<br>• Melatih dialog sopan dan santai<br>• Menyelesaikan latihan mini</p></div></div><div class="pattern"><b>Pola Kalimat Utama</b><br><code>Ｎ1 は Ｎ2 です</code><code>Ｎ1 は Ｎ2じゃありません</code><p class="pattern-example">Contoh: わたしは がくせいです。<br>Aku adalah seorang pelajar.</p></div><div class="lesson-actions"><button class="dark-btn" onclick="addXP(30)">Tandai Bab Selesai (+30 XP)</button><button class="icon-btn" onclick="navigate('kana')">Latihan Huruf Kana</button></div>`}
     function kana(){
       const chars=[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']];
       return `<div class="section-title"><div><h1>Lab Huruf Kana</h1><p>Hiragana dan Katakana: klik huruf untuk mendengar bunyinya.</p></div></div><div class="card"><div class="card-head"><h2>あ Tabel Hiragana Dasar</h2><span>15 huruf ditampilkan</span></div><div class="kana-grid">${chars.map((c,i)=>`<button class="kana ${i===0?'selected':''}" onclick="this.parentElement.querySelectorAll('.kana').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');speak('${c[0]}')"><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div></div>`;
     }
-    function generic(title,desc){return `<div class="section-title"><div><h1>${title}</h1><p>${desc}</p></div></div><div class="card"><div class="card-head"><h2>Modul pembelajaran aktif</h2><span>Praktik interaktif</span></div><div style="padding:20px;text-align:center;color:var(--muted);font-size13px"><div style="font-size38px;margin-bottom8px">📚</div><b style="color:var(--text)">Mulai latihan singkat</b><p>Tinjau materi, dengarkan contoh, lalu tandai pencapaianmu.</p><button class="dark-btn" onclick="addXP(15)">Selesaikan Modul (+15 XP)</button></div></div>`}
+    function generic(title,desc){return `<div class="section-title"><div><h1>${title}</h1><p>${desc}</p></div></div><div class="card"><div class="card-head"><h2>Modul pembelajaran aktif</h2><span>Praktik interaktif</span></div><div class="generic-intro"><div class="generic-intro-icon">📚</div><b style="color:var(--text)">Mulai latihan singkat</b><p>Tinjau materi, dengarkan contoh, lalu tandai pencapaianmu.</p><button class="dark-btn" onclick="addXP(15)">Selesaikan Modul (+15 XP)</button></div></div>`}
     function enDashboard(){return `<div class="hero" style="background:linear-gradient(125deg,#4f46e5,#7c3aed,#9333ea)"><div><div class="hero-badge">🎯 Target: C2 Proficiency • IELTS &amp; TOEFL</div><h1>Selamat Datang di Speakly</h1><p>Mulai Placement Test untuk mendapatkan tingkat CEFR dan jalur belajar yang sesuai.</p><div class="hero-actions"><button class="primary-light" onclick="navigateEn('Assessment')">🚀 Mulai Placement Test</button><button class="glass-btn" onclick="navigateEn('My Learning Path')">🗺️ Learning Path A1–C2</button></div></div></div><div class="grid"><div class="card"><div class="card-head"><h2>📈 Profil Kemampuan</h2><span>Estimasi latihan</span></div><div class="skill-grid">${[['Grammar',0],['Vocabulary',0],['Reading',0],['Listening',0],['Speaking',0],['Writing',0]].map(s=>`<div class="skill"><div class="skill-name">${s[0]}</div><div class="skill-value">${s[1]}%</div><div class="progress"><div></div></div></div>`).join('')}</div></div><div class="card"><div class="card-head"><h2>⏱️ Rutinitas Harian</h2></div><div class="routine">${['Grammar (15 mnt)','Vocabulary (10 mnt)','Listening (15 mnt)','Speaking (20 mnt)','Reading (15 mnt)','Writing (15 mnt)'].map(x=>`<div class="routine-row"><label class="routine-label"><input type="checkbox" onchange="if(this.checked)addXP(10)"> ${x}</label></div>`).join('')}</div></div></div>`}
     function render(){
       const c=document.getElementById('content');
@@ -111,8 +219,8 @@
       else if(state.section==='communication')c.innerHTML=generic('Komunikasi Praktis','Latih ragam sopan, santai, percakapan kerja, dan keigo dasar.');
       else c.innerHTML=generic('Kesiapan Ujian','Penilaian kesiapan JFT-Basic dan JLPT N3 berdasarkan simulasi.');
     }
-    function placement(){return `<div class="section-title"><div><h1>Placement Test Bahasa Jepang</h1><p>Jawab pertanyaan singkat untuk menentukan titik mulai belajarmu.</p></div></div><div class="card"><div style="font-size13px;font-weight800;margin-bottom12px">Huruf hiragana manakah yang dibaca “shi”?</div>${['さ','し','す','つ'].map((x,i)=>`<label style="display:block;border1px solid var(--line);border-radius10px;padding10px;margin7px0;font-size12px"><input type="radio" name="p" value="${i}" ${i===1?'checked':''}>　${x}</label>`).join('')}<button class="dark-btn" style="margin-top10px" onclick="document.getElementById('levelPill').textContent='JP: Level 1';addXP(30);toast('Hasil: Level 1 — N5 Dasar')">Lihat Hasil</button></div>`}
-    function settings(){return `<div class="section-title"><div><h1>Learning Settings</h1><p>Personalisasi profil dan rutinitas belajarmu.</p></div></div><div class="card" style="max-width560px"><label style="font-size12px;font-weight800">Nama Kamu</label><div style="display:flex;gap8px;margin8px 0 16px"><input id="nameInput" style="flex1;border1px solid var(--line);border-radius10px;padding9px" placeholder="Contoh: Andi"><button class="dark-btn" onclick="state.name=document.getElementById('nameInput').value;toast('Nama berhasil disimpan')">Simpan</button></div><label style="font-size12px;font-weight800">Rutinitas Harian</label><select style="width100%;margin8px 0;border1px solid var(--line);border-radius10px;padding9px"><option>90 Menit Seimbang</option><option>60 Menit Reguler</option><option>30 Menit Hari Sibuk</option></select></div>`}
+    function placement(){return `<div class="section-title"><div><h1>Placement Test Bahasa Jepang</h1><p>Jawab pertanyaan singkat untuk menentukan titik mulai belajarmu.</p></div></div><div class="card"><div class="placement-question">Huruf hiragana manakah yang dibaca “shi”?</div>${['さ','し','す','つ'].map((x,i)=>`<label class="placement-option"><input type="radio" name="p" value="${i}" ${i===1?'checked':''}>　${x}</label>`).join('')}<button class="dark-btn" style="margin-top:10px" onclick="document.getElementById('levelPill').textContent='JP: Level 1';addXP(30);toast('Hasil: Level 1 — N5 Dasar')">Lihat Hasil</button></div>`}
+    function settings(){return `<div class="section-title"><div><h1>Learning Settings</h1><p>Personalisasi profil dan rutinitas belajarmu.</p></div></div><div class="card settings-card"><label class="settings-label">Nama Kamu</label><div class="settings-fields"><input id="nameInput" placeholder="Contoh: Andi"><button class="dark-btn" onclick="state.name=document.getElementById('nameInput').value;toast('Nama berhasil disimpan')">Simpan</button></div><label class="settings-label">Rutinitas Harian</label><select class="routine-select"><option>90 Menit Seimbang</option><option>60 Menit Reguler</option><option>30 Menit Hari Sibuk</option></select></div>`}
     function speak(text){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';speechSynthesis.speak(u)}else toast('Browser tidak mendukung audio')}
     renderSidebar();render();
   </script>
